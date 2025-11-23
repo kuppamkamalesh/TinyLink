@@ -1,64 +1,73 @@
-# TinyLink - URL Shortener
+# TinyLink – URL Shortener
 
-TinyLink is a full‑stack URL shortener similar to Bit.ly.  
-Users can shorten URLs, and manage links with a clean dashboard UI.
+A clean, modern, production‑ready URL shortener application inspired by Bit.ly.  
+Built using **React (Vite)**, **Node.js + Express**, and **PostgreSQL (NeonDB)**.
 
 ---
 
-## 🚀 Tech Stack
+## 🚀 Live Demo (Replace with Your Links)
+
+### 🔗 Frontend (Live Website)
+**https://tiny-link-one-phi.vercel.app/**
+
+### 🔗 Backend (API Base URL)
+**https://tinylink-1-wh7e.onrender.com**
+
+### 🗄 GitHub Repositories  
+**https://github.com/kuppamkamalesh/TinyLink**
+
+### 🎥 Walkthrough Video  
+**https://your-video-link.com**
+
+---
+
+## 🔥 Features
+
+### ✔ Create short URLs with optional custom code  
+### ✔ Real-time click tracking  
+### ✔ Last-click timestamp  
+### ✔ Clean analytics modal  
+### ✔ Delete links instantly  
+### ✔ Copy short URL button  
+### ✔ Auto UI update when link is opened  
+### ✔ Search/filter links  
+### ✔ Smooth animations and modern card UI  
+### ✔ Healthcheck endpoint for automated testing
+
+---
+
+## 🧱 Technology Stack
 
 ### **Frontend**
-- React (Vite)
+- React + Vite
 - Modern CSS (no Tailwind)
-- Axios for API calls
-- Modal-based stats view
-- Smooth animations + clean UI
+- Axios for API requests
+- React Router DOM
+- Modal components
 
 ### **Backend**
 - Node.js + Express
-- PostgreSQL (Neon DB)
-- pg library for queries
-- Deployed backend URL via `VITE_BACKEND_URL`
+- PostgreSQL (Neon Database)
+- pg module
+- CORS enabled
+- REST API
 
 ---
 
-## 🌐 Features
+## 📡 API Routes
 
-### 🔗 Link Management
-- Create short links  
-- Optional custom codes  
-- Delete links  
-- Copy short URL  
-- Open link in new tab  
-
-### 📊 Analytics
-- Per-link stats  
-- Click count  
-- Last clicked timestamp  
-- Real-time update when user opens a link  
-
-### 💾 Storage (PostgreSQL)
-- `links` table stores:
-  - code
-  - target_url
-  - clicks
-  - created_at
-  - last_clicked
-
-### ⚙ API Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/api/links` | Create a short link |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/links` | Create short link |
 | GET | `/api/links` | Get all links |
-| GET | `/api/links/:code` | Get stats for code |
+| GET | `/api/links/:code` | Get single link stats |
 | DELETE | `/api/links/:code` | Delete link |
-| GET | `/:code` | Redirect handler |
+| GET | `/:code` | Redirect |
 | GET | `/healthz` | Health check |
 
 ---
 
-## 🗄 Database Schema
+## 🗄 Database Schema (Neon PostgreSQL)
 
 ```sql
 CREATE TABLE links (
@@ -72,72 +81,74 @@ CREATE TABLE links (
 
 ---
 
-## 📦 Frontend Setup
+## ⚙ Environment Variables
 
-```bash
-cd frontend
-npm install
+### **Backend (.env)**
+
+```
+DATABASE_URL=your_neon_database_url
+PORT=3000
 ```
 
-Create `.env`:
+### **Frontend (.env)**
 
 ```
 VITE_BACKEND_URL=https://your-backend-url.onrender.com
 ```
 
-Start dev server:
-
-```bash
-npm run dev
-```
-
 ---
 
-## 🛠 Backend Setup
+## ▶ Running Locally
+
+### **1. Backend**
 
 ```bash
 cd backend
 npm install
+npm run dev
 ```
 
-Create `.env`:
-
-```
-DATABASE_URL=your_neon_postgres_url
-PORT=3000
-```
-
-Run backend:
+### **2. Frontend**
 
 ```bash
+cd frontend
+npm install
 npm run dev
 ```
 
 ---
 
-## 🚀 Deploy Instructions
+## 🚀 Deployment
 
-### Backend (Render)
-1. Create new web service  
-2. Connect GitHub repo  
-3. Add env variables  
-4. Deploy  
+### **Backend (Render)**  
+1. Create new Web Service  
+2. Select GitHub repo  
+3. Add `DATABASE_URL` + `PORT`  
+4. Deploy
 
-### Frontend (Netlify/Vercel)
+### **Frontend (Netlify / Vercel)**
 1. Set build command:
+
 ```
 npm run build
 ```
-2. Set publish directory:
+
+2. Publish directory:  
 ```
 dist
 ```
-3. Add frontend `.env` with backend URL  
-4. Deploy  
+
+3. Add environment:  
+```
+VITE_BACKEND_URL=your-render-backend-url
+```
 
 ---
 
-## 🧑‍💻 Author
-Kamalesh – Full‑stack developer.
+
+## 👤 Author
+
+**Kamalesh**  
+Full‑Stack Developer
 
 ---
