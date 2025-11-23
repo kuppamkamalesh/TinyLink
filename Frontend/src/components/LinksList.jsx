@@ -20,7 +20,6 @@ export default function LinksList({
 
         return (
           <div className="pro-card" key={link.code}>
-            {/* HEADER */}
             <div className="pro-card-header">
               <div className="pro-card-title">
                 <a
